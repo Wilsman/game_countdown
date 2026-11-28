@@ -417,6 +417,14 @@ export function createDefaultGameBases(userTimezone: string): GameBase[] {
       type: "game",
     },
     {
+      id: "tarkov-golden-coin-2",
+      title: "EFT: Golden Coin 2",
+      titleColor: "#ff7a00",
+      targetDate: new Date("2026-11-28T15:00:00Z"), // November 28, 2026 at 3:00 PM GMT / 10:00 AM EST
+      targetTimezone: "Europe/London",
+      type: "game",
+    },
+    {
       id: "hunger-closed-beta-end",
       title: "HUNGER: Closed Beta Ends",
       titleColor: "#f5f0e6",
