@@ -14,6 +14,7 @@ import TimerDisplay from "./components/TimerDisplay.vue";
 import UpcomingTicker from "./components/UpcomingTicker.vue";
 import { useLiveCountdowns } from "./hooks/useLiveCountdowns";
 import { useSharedTimer } from "./hooks/useSharedTimer";
+import { getGameBackgroundUrl } from "./lib/gameBackgrounds";
 import { useTimerStore } from "./stores/timer";
 
 interface GameBackgroundMeta {
@@ -84,6 +85,12 @@ const isMarathonDuoTheme = computed(() =>
 
 const gameBackground = computed<GameBackgroundMeta | null>(() => {
   const gameId = timerStore.activeGame?.id?.toLowerCase() ?? "";
+  const backgroundUrl = getGameBackgroundUrl(gameId);
+  if (backgroundUrl) {
+    // Skipped in OBS mode so the overlay stays transparent over gameplay.
+    if (isObsMode.value) return null;
+    return { image: `url("${backgroundUrl}")`, overlay: "bg-black/58" };
+  }
   if (gameId.includes("bf6") || gameId.includes("battlefield")) {
     return {
       image:
@@ -220,7 +227,7 @@ watch(
   >
     <div
       v-if="gameBackground && settings.enableGameBackground"
-      class="pointer-events-none absolute inset-0 -z-10"
+      class="pointer-events-none fixed inset-0 -z-10"
     >
       <div
         class="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-30"
@@ -450,6 +457,7 @@ watch(
 }
 
 .background-mesh.with-game-background {
+  isolation: isolate; /* keeps the -z-10 image above this background */
   background: linear-gradient(180deg, #111111 0%, #090909 100%);
 }
 

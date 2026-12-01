@@ -2,6 +2,7 @@
 <script setup lang="ts">
 import { ref, watch, computed } from "vue";
 import { toast } from "vue-sonner";
+import { getGameBackgroundUrl } from "../lib/gameBackgrounds";
 import { useTimerStore } from "../stores/timer";
 import { storeToRefs } from "pinia";
 
@@ -76,6 +77,7 @@ const fontSizes = [
 const hasGameBackground = computed(() => {
   const gameId = store.activeGame?.id?.toLowerCase() ?? "";
   return (
+    getGameBackgroundUrl(gameId) !== null ||
     gameId.includes("bf6") ||
     gameId.includes("battlefield") ||
     gameId.includes("tarkov") ||

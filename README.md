@@ -98,7 +98,10 @@ Edit [`src/data/default-games.ts`](src/data/default-games.ts) and add an entry:
 - If no launch hour has been announced, use `T00:00:00Z` with `targetTimezone: "UTC"`
   and say "time not announced" in the comment.
 - Don't rename an existing `id`. Existing share and OBS links depend on it.
-- Remove entries once the event has passed.
+- Remove entries once the event has passed, along with their background image.
+- To add a page background (optional), save a 16:9 WebP as
+  `public/backgrounds/<id>.webp` and add the id to
+  [`src/lib/gameBackgrounds.ts`](src/lib/gameBackgrounds.ts). It is hidden in OBS mode.
 
 `npm test` checks that ids are unique and that no entry predates the last prune
 reference date in `src/data/__tests__/default-games.spec.ts`.

@@ -22,6 +22,8 @@ Cloudflare Pages with Pages Functions. There is no backend besides `functions/`.
 ## Layout
 
 - `src/data/default-games.ts`: the built-in countdown list. Most changes land here.
+- `src/lib/gameBackgrounds.ts`: ids with a page background in
+  `public/backgrounds/<id>.webp`. Remove both when you remove a countdown.
 - `src/stores/timer.ts`: Pinia store for the active timer, custom timers
   (localStorage) and URL/share-link state.
 - `src/lib/`: framework-free logic (`timezones`, `loopingCountdown`,
