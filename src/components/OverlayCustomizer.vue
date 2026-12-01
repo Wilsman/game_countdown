@@ -606,7 +606,7 @@ const titleTextShadow = computed(() => {
                 <input
                   type="color"
                   aria-label="Label color"
-                  :value="settings.labelColor || '#22d3ee'"
+                  :value="settings.labelColor || '#a7ccda'"
                   @input="
                     update(
                       'labelColor',
@@ -757,14 +757,14 @@ const titleTextShadow = computed(() => {
             <label class="range-control">
               <span class="range-meta">
                 <span>Background opacity</span>
-                <output>{{ Math.round((settings.backgroundOpacity ?? 0.65) * 100) }}%</output>
+                <output>{{ Math.round((settings.backgroundOpacity ?? 0.9) * 100) }}%</output>
               </span>
               <input
                 type="range"
                 min="0"
                 max="1"
                 step="0.05"
-                :value="settings.backgroundOpacity ?? 0.65"
+                :value="settings.backgroundOpacity ?? 0.9"
                 @input="
                   update(
                     'backgroundOpacity',
@@ -776,13 +776,13 @@ const titleTextShadow = computed(() => {
             <label class="range-control">
               <span class="range-meta">
                 <span>Backdrop blur</span>
-                <output>{{ settings.bgBlur ?? 12 }}px</output>
+                <output>{{ settings.bgBlur ?? 0 }}px</output>
               </span>
               <input
                 type="range"
                 min="0"
                 max="40"
-                :value="settings.bgBlur ?? 12"
+                :value="settings.bgBlur ?? 0"
                 @input="
                   update(
                     'bgBlur',
@@ -794,13 +794,13 @@ const titleTextShadow = computed(() => {
             <label class="range-control">
               <span class="range-meta">
                 <span>Border width</span>
-                <output>{{ settings.borderWidth ?? 3 }}px</output>
+                <output>{{ settings.borderWidth ?? 2 }}px</output>
               </span>
               <input
                 type="range"
                 min="0"
                 max="12"
-                :value="settings.borderWidth ?? 3"
+                :value="settings.borderWidth ?? 2"
                 @input="
                   update(
                     'borderWidth',
@@ -811,19 +811,19 @@ const titleTextShadow = computed(() => {
             </label>
             <label class="range-control">
               <span class="range-meta">
-                <span>Rotation speed</span>
-                <output>{{ settings.animationSpeed ?? 5 }}s</output>
+                <span>Border rotation</span>
+                <output>{{ settings.animationSpeed ? `${settings.animationSpeed}s` : "Off" }}</output>
               </span>
               <input
                 type="range"
-                min="1"
+                min="0"
                 max="30"
                 step="0.5"
-                :value="settings.animationSpeed ?? 5"
+                :value="settings.animationSpeed ?? 0"
                 @input="
                   update(
                     'animationSpeed',
-                    parseFloat(($event.target as HTMLInputElement).value)
+                    parseFloat(($event.target as HTMLInputElement).value) || null
                   )
                 "
               />
@@ -831,14 +831,14 @@ const titleTextShadow = computed(() => {
             <label class="range-control">
               <span class="range-meta">
                 <span>Scanline intensity</span>
-                <output>{{ Math.round((settings.scanlineOpacity ?? 0.08) * 100) }}%</output>
+                <output>{{ Math.round((settings.scanlineOpacity ?? 0) * 100) }}%</output>
               </span>
               <input
                 type="range"
                 min="0"
                 max="0.5"
                 step="0.01"
-                :value="settings.scanlineOpacity ?? 0.08"
+                :value="settings.scanlineOpacity ?? 0"
                 @input="
                   update(
                     'scanlineOpacity',
@@ -849,19 +849,19 @@ const titleTextShadow = computed(() => {
             </label>
             <label class="range-control">
               <span class="range-meta">
-                <span>Shine intensity</span>
-                <output>{{ Math.round((settings.shineOpacity ?? 0.22) * 100) }}%</output>
+                <span>Moving shine</span>
+                <output>{{ settings.shineOpacity === null ? "Off (pulse)" : `${Math.round(settings.shineOpacity * 100)}%` }}</output>
               </span>
               <input
                 type="range"
                 min="0"
                 max="1"
                 step="0.01"
-                :value="settings.shineOpacity ?? 0.22"
+                :value="settings.shineOpacity ?? 0"
                 @input="
                   update(
                     'shineOpacity',
-                    parseFloat(($event.target as HTMLInputElement).value)
+                    parseFloat(($event.target as HTMLInputElement).value) || null
                   )
                 "
               />
@@ -869,7 +869,7 @@ const titleTextShadow = computed(() => {
           </div>
           <div class="toggle-stack">
             <label class="toggle-control">
-              <span>Animated shine</span>
+              <span>Pulse / moving shine</span>
               <input
                 type="checkbox"
                 :checked="settings.showShine"
@@ -992,7 +992,11 @@ const titleTextShadow = computed(() => {
             <div class="checkerboard"></div>
             <div
               class="obs-frame"
-              :class="{ 'with-scanlines': settings.showScanlines }"
+              :class="{
+                'with-scanlines': settings.showScanlines,
+                'is-calm': settings.shineOpacity === null,
+                'has-rotating-border': settings.animationSpeed !== null,
+              }"
               :style="{
                 padding:
                   settings.framePadding !== null
@@ -1025,8 +1029,16 @@ const titleTextShadow = computed(() => {
                   ? settings.shineOpacity ?? 0.22
                   : 0,
                 '--obs-shine-state': settings.showShine ? 'running' : 'paused',
+                '--obs-accent': gameTitleColor || undefined,
               }"
             >
+              <div
+                v-if="settings.showShine && settings.shineOpacity === null"
+                class="obs-pulse"
+                aria-hidden="true"
+              >
+                <div class="obs-pulse-sweep"></div>
+              </div>
               <p
                 v-if="settings.showTitle"
                 class="preview-title"
@@ -1795,7 +1807,7 @@ const titleTextShadow = computed(() => {
   z-index: 1;
 }
 
-.obs-frame.with-scanlines::after {
+.obs-frame.with-scanlines:not(.is-calm)::after {
   /* Inherit the shine animation, but add scanlines to the background */
   background:
     /* Sweep A */ linear-gradient(
@@ -1820,8 +1832,8 @@ const titleTextShadow = computed(() => {
     ),
     /* Scanlines - more visible when enabled */ repeating-linear-gradient(
       to bottom,
-      rgba(14, 165, 233, var(--obs-scanline-opacity, 0.08)),
-      rgba(14, 165, 233, var(--obs-scanline-opacity, 0.08)) 1px,
+      rgba(14, 165, 233, var(--obs-scanline-opacity, 0)),
+      rgba(14, 165, 233, var(--obs-scanline-opacity, 0)) 1px,
       transparent 1px,
       transparent 3px
     );

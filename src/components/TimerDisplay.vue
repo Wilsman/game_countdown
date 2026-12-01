@@ -275,7 +275,7 @@ onUnmounted(() => {
       :class="
         toolbar && !isObs
           ? 'px-2 py-1'
-          : 'rounded-xl border border-white/8 bg-black/15 px-4 py-5 sm:px-6 sm:py-7'
+          : 'timer-panel rounded-xl border border-white/8 bg-black/15 px-4 py-5 sm:px-6 sm:py-7'
       "
     >
       <div class="text-center">

@@ -49,6 +49,11 @@ const showChrome = computed(
 // and OBS modes keep the large centred timer instead.
 const isStrip = showChrome;
 
+// The default OBS look. Setting a moving shine (as the presets do) opts out.
+const isCalmObs = computed(
+  () => isObsMode.value && settings.value.shineOpacity === null,
+);
+
 const toggleCustomizing = () => {
   isCustomizing.value = !isCustomizing.value;
 };
@@ -250,14 +255,18 @@ watch(
 
           <template v-else>
             <div
-              :class="
-                isStrip ? 'py-6' : 'flex min-h-[70vh] items-center py-8 sm:py-10'
-              "
+              :class="[
+                isStrip ? 'py-6' : 'flex min-h-[70vh] items-center py-8 sm:py-10',
+                { 'flex-1': isCalmObs },
+              ]"
             >
               <div
                 class="glass-panel countdown-stage relative mx-auto flex w-full flex-col items-center justify-center gap-8 px-5 py-8 sm:px-8 sm:py-10"
                 :class="{
                   'obs-frame w-full max-w-[61rem]': isObsMode,
+                  'is-calm': isCalmObs,
+                  'has-rotating-border':
+                    isObsMode && settings.animationSpeed !== null,
                   'marathon-panel': isMarathonDuoTheme,
                   'lg:max-w-5xl lg:px-10 lg:py-12': !isStrip,
                   'is-bare gap-5': isStrip,
@@ -301,8 +310,18 @@ watch(
                       : 0,
                   '--obs-shine-state':
                     isObsMode && settings.showShine ? 'running' : 'paused',
+                  '--obs-accent':
+                    isObsMode && gameTitleColor ? gameTitleColor : undefined,
                 }"
               >
+                <div
+                  v-if="isCalmObs && settings.showShine"
+                  class="obs-pulse"
+                  aria-hidden="true"
+                >
+                  <div class="obs-pulse-sweep"></div>
+                </div>
+
                 <div v-if="!isObsMode" class="w-full max-w-4xl">
                   <GameSelector
                     :variant="isStrip ? 'compact' : 'hero'"
@@ -448,7 +467,8 @@ watch(
   background: transparent;
 }
 
-.countdown-stage {
+/* The default OBS frame sizes to its content and sets its own background. */
+.countdown-stage:not(.is-calm) {
   min-height: min(44rem, calc(100vh - 10rem));
   background:
     linear-gradient(180deg, rgba(32, 31, 31, 0.96), rgba(18, 18, 18, 0.98)),
