@@ -245,6 +245,14 @@ export function createDefaultGameBases(userTimezone: string): GameBase[] {
       type: "game",
     },
     {
+      id: "future-of-marathon-part-2",
+      title: "Future of Marathon Part 2: Symbiosis (Behind the Scenes)",
+      titleColor: "#00ff00",
+      targetDate: new Date("2026-12-01T14:00:00Z"), // December 1, 2026 at 6:00 AM PST / 2:00 PM GMT ("The Beast Cut", ~41 min)
+      targetTimezone: "America/Los_Angeles",
+      type: "game",
+    },
+    {
       id: "marathon-symbiosis",
       title: "Marathon: Symbiosis",
       titleColor: "#00ff00",
