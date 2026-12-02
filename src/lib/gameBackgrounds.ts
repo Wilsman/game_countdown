@@ -11,6 +11,7 @@ export const GAME_BACKGROUND_IDS: ReadonlySet<string> = new Set([
   "hyrule-warriors-age-of-calamity-de",
   "marathon-symbiosis",
   "metroid-ravenous",
+  "path-of-exile-2-1-0",
   "persona-4-revival",
   "rayman-legends-retold",
   "state-of-decay-3",
