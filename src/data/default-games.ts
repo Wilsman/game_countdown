@@ -490,7 +490,7 @@ export function createDefaultGameBases(userTimezone: string): GameBase[] {
     },
     {
       id: "tarkov-season-2",
-      title: "Tarkov Season 2",
+      title: "Tarkov Season 1 End",
       titleColor: "#ff7a00",
       targetDate: new Date("2026-12-07T08:00:00Z"), // December 7, 2026 at 8:00 AM UK (GMT)
       targetTimezone: "Europe/London",
