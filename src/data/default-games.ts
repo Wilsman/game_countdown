@@ -253,10 +253,26 @@ export function createDefaultGameBases(userTimezone: string): GameBase[] {
       type: "game",
     },
     {
-      id: "marathon-symbiosis",
-      title: "Marathon: Symbiosis",
+      id: "marathon-1-3-0-signon-closed",
+      title: "Marathon: Sign-on Closed",
       titleColor: "#00ff00",
-      targetDate: new Date("2026-12-08T18:00:00Z"), // December 8, 2026 at 10:00 AM PST / 6:00 PM GMT
+      targetDate: new Date("2026-12-08T15:30:00Z"), // December 8, 2026 at 7:30 AM PST / 3:30 PM GMT
+      targetTimezone: "America/Los_Angeles",
+      type: "game",
+    },
+    {
+      id: "marathon-1-3-0-offline",
+      title: "Marathon: Servers Offline",
+      titleColor: "#00ff00",
+      targetDate: new Date("2026-12-08T15:45:00Z"), // December 8, 2026 at 7:45 AM PST / 3:45 PM GMT
+      targetTimezone: "America/Los_Angeles",
+      type: "game",
+    },
+    {
+      id: "marathon-symbiosis",
+      title: "Marathon: Symbiosis (Login Opens)",
+      titleColor: "#00ff00",
+      targetDate: new Date("2026-12-08T18:00:00Z"), // December 8, 2026 at 10:00 AM PST / 6:00 PM GMT (login reopens, update 1.3.0)
       targetTimezone: "America/Los_Angeles",
       type: "game",
     },
