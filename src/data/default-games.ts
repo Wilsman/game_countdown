@@ -264,8 +264,8 @@ export function createDefaultGameBases(userTimezone: string): GameBase[] {
       id: "path-of-exile-2-1-0",
       title: "Path of Exile 2 1.0",
       titleColor: "#c8a26a",
-      targetDate: new Date("2026-12-11T00:00:00Z"), // December 11, 2026 (PT) - time not announced
-      targetTimezone: "UTC",
+      targetDate: new Date("2026-12-11T19:00:00Z"), // December 11, 2026 at 11:00 AM PST / 7:00 PM GMT
+      targetTimezone: "America/Los_Angeles",
       type: "game",
     },
     {
