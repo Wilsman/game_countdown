@@ -14,6 +14,7 @@ export const GAME_BACKGROUND_IDS: ReadonlySet<string> = new Set([
   "path-of-exile-2-1-0",
   "persona-4-revival",
   "rayman-legends-retold",
+  "starcitizen-42",
   "state-of-decay-3",
   "stranger-than-heaven",
   "tarkov-season-2",

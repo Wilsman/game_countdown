@@ -198,9 +198,9 @@ export function createDefaultGameBases(userTimezone: string): GameBase[] {
     },
     {
       id: "starcitizen-42",
-      title: "Star Citizen: Squadron 42",
+      title: "Squadron 42",
       titleColor: "#ffffff",
-      targetDate: new Date("2026-12-01T00:00:00Z"), // December 1, 2026 (estimated)
+      targetDate: new Date("2027-06-30T00:00:00Z"), // June 30, 2027 (time not announced)
       targetTimezone: "UTC",
       type: "game",
     },
