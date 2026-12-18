@@ -366,6 +366,8 @@ const create = async () => {
 </template>
 
 <style scoped>
+@reference "tailwindcss";
+
 .loop-chip {
   @apply border px-4 py-2 font-mono text-sm font-semibold transition duration-150 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2;
   background: var(--surface-1);
