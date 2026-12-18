@@ -5,7 +5,7 @@ import { createServer, loadEnv, type Plugin, type ViteDevServer } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
 
-import { onRequestGet } from './functions/api/igdb/releases'
+import { onRequestGet } from './functions/api/igdb/releases.ts'
 
 function readDevVars(): Record<string, string> {
   const filePaths = [
